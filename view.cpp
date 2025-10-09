@@ -198,6 +198,15 @@ void drawView(GameModel &model)
                 DARKGREEN);
 
             Piece piece = getBoardPiece(model, square);
+            Moves moves;
+            getValidMoves(model, moves);
+            for (auto move : moves) {
+
+                DrawCircle((int)(BOARD_X + (float)move.x * SQUARE_SIZE) + PIECE_CENTER,
+                           (int)(BOARD_Y + (float)move.y * SQUARE_SIZE) + PIECE_CENTER,
+                           PIECE_RADIUS*0.75,
+                           RED);
+            }
 
             if (piece != PIECE_EMPTY)
                 DrawCircle((int)position.x + PIECE_CENTER,

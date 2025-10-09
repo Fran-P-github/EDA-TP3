@@ -15,6 +15,6 @@
  *
  * @return The best move.
  */
-Square getBestMove(GameModel &model);
+MoveDirsPair getBestMove(GameModel &model);
 
 #endif

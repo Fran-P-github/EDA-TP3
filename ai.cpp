@@ -10,7 +10,7 @@
 #include "ai.h"
 #include "controller.h"
 
-Square getBestMove(GameModel &model)
+MoveDirsPair getBestMove(GameModel &model)
 {
     // To-do: your code goes here...
 
@@ -19,9 +19,10 @@ Square getBestMove(GameModel &model)
     // +++ TEST
     // Returns a random valid move...
     Moves validMoves;
-    getValidMoves(model, validMoves);
+    std::vector<DirectionsList> dirsPerMove;
+    getValidMoves(model, validMoves, &dirsPerMove);
 
     int index = rand() % validMoves.size();
-    return validMoves[index];
+    return MoveDirsPair{validMoves[index], dirsPerMove[index]};
     // --- TEST
 }

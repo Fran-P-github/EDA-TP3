@@ -9,7 +9,7 @@
 
 #include "model.h"
 
-#include <optional>
+#include <iostream>
 
 void initModel(GameModel &model)
 {
@@ -109,49 +109,45 @@ void getValidMoves(GameModel &model, Moves &validMoves,  std::vector<DirectionsL
         {
             Square move = { x, y };
             if (getBoardPiece(model, move) == PIECE_EMPTY) {
-                validMoves.push_back(move);
-            }
-        }
-    }
-    if (movesDirectionsptr != NULL) {
-        (*movesDirectionsptr).resize(validMoves.size());
-    }
-    for (int i = 0; i < validMoves.size(); i++) {
-        bool validFound = false;
-        int dx, dy;
-        Square* it = &validMoves[i];
-        for (dx = -1; dx <= 1; dx++) {
-            for (dy = -1; dy <= 1; dy++) {
-                if (!(dx == 0 && dy == 0) 
-                    && isSquareValid(Square{ it->x + dx, it->y + dy }) 
-                    && getBoardPiece(model, Square{ it->x + dx, it->y + dy }) == oppositePiece) {
-                        for (int x = it->x + 2 * dx, int y = it->y + 2 * dy, bool isContinous = true, bool ownFound=false; 
-                            !ownFound && isContinous && isSquareValid(Square({ x,y })); x += dx, y += dy) {
-                            Piece piece = getBoardPiece(model, Square{ x,y });
-                            if (piece == PIECE_EMPTY) {
-                                isContinous = false;
-                            }
-                            else if (piece == ownPiece) {
-                                validFound = true;
-                                ownFound = true;
-                                if (movesDirectionsptr != NULL) {
-                                    (*movesDirectionsptr).at(i).push_back({ dx, dy });
+                bool validFound = false;
+                int dx, dy;
+                DirectionsList directions;
+                for (dx = -1; dx <= 1; dx++) {
+                    for (dy = -1; dy <= 1; dy++) {
+                        if (!(dx == 0 && dy == 0)
+                            && isSquareValid(Square{ x + dx, y + dy })
+                            && getBoardPiece(model, Square{ x + dx, y + dy }) == oppositePiece) {
+                            bool isContinous = true, ownFound = false;
+                            for (int x_shifted = x + 2 * dx, y_shifted = y + 2 * dy;
+                                !ownFound && isContinous && isSquareValid(Square({ x_shifted,y_shifted }));
+                                x_shifted += dx, y_shifted += dy) {
+                                Piece piece = getBoardPiece(model, Square{ x_shifted,y_shifted });
+                                if (piece == PIECE_EMPTY) {
+                                    isContinous = false;
+                                }
+                                else if (piece == ownPiece) {
+                                    validFound = true;
+                                    ownFound = true;
+                                    if (movesDirectionsptr != NULL) {
+                                        directions.push_back({ dx, dy });
+                                    }
                                 }
                             }
                         }
+                    }
+                }
+                if (validFound) {
+                    validMoves.push_back(move);
+                    if (movesDirectionsptr != NULL) {
+                        (*movesDirectionsptr).push_back(directions);
+                        directions.clear();
+                    }
                 }
             }
         }
-        if (!validFound) {
-            auto MovesIterator = validMoves.begin() + i;
-            validMoves.erase(MovesIterator);
-            if (movesDirectionsptr != NULL) {
-                auto DirectionsIterator = (*movesDirectionsptr).begin() + i;
-                (*movesDirectionsptr).erase(DirectionsIterator);
-            }
-        }
     }
-}   
+}
+   
 
 bool playMove(GameModel &model, Square move, DirectionsList dirs)
 {
@@ -164,8 +160,9 @@ bool playMove(GameModel &model, Square move, DirectionsList dirs)
     setBoardPiece(model, move, piece);
 
     for (auto it = dirs.begin(); it != dirs.end(); it++) {
-        for (int x = move.x + it->dx, int y = move.y + it->dy; getBoardPiece(model, Square{ x,y }) != piece; x+=it->dx, y+=it->dy) {
-            setBoardPiece(model, Square{ x,y }, piece);
+        for (int x = ((move.x) + (it->dx)), y = ((move.y) + (it->dy));
+            getBoardPiece(model, Square{ x,y }) != piece; x+=it->dx, y+=it->dy) {
+                setBoardPiece(model, Square{ x,y }, piece);
         }
     }
     // Update timer

@@ -54,14 +54,22 @@ struct GameModel
 };
 
 typedef std::vector<Square> Moves;
-typedef struct direction
+
+struct Direction
 {
     int dx;
     int dy;
 };
-typedef std::vector<direction> DirectionsList;
 
-/**
+typedef std::vector<Direction> DirectionsList;
+
+struct MoveDirsPair
+{
+    Square move;
+    DirectionsList dirs;
+};
+
+    /**
  * @brief Initializes a game model.
  *
  * @param model The game model.

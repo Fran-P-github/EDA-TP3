@@ -8,7 +8,8 @@
 #include <algorithm>
 
 #include "raylib.h"
-
+#include <thread>
+#include <chrono>
 #include "ai.h"
 #include "view.h"
 #include "controller.h"
@@ -64,9 +65,9 @@ bool updateView(GameModel &model)
     else
     {
         // AI player
-        Square square = getBestMove(model);
-
-        playMove(model, square);
+        MoveDirsPair pair = getBestMove(model);
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+        playMove(model, pair.move, pair.dirs);
     }
 
     if ((IsKeyDown(KEY_LEFT_ALT) ||
