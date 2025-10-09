@@ -54,6 +54,12 @@ struct GameModel
 };
 
 typedef std::vector<Square> Moves;
+typedef struct direction
+{
+    int dx;
+    int dy;
+};
+typedef std::vector<direction> DirectionsList;
 
 /**
  * @brief Initializes a game model.
@@ -121,6 +127,7 @@ void setBoardPiece(GameModel &model, Square square, Piece piece);
  */
 bool isSquareValid(Square square);
 
+
 /**
  * @brief Returns a list of valid moves for the current player.
  *
@@ -130,12 +137,23 @@ bool isSquareValid(Square square);
 void getValidMoves(GameModel &model, Moves &validMoves);
 
 /**
+ * @brief Returns a list of valid moves for the current player and the directions in which each move turns tiles.
+ *
+ * @param model The game model.
+ * @param validMoves A list that receives the valid moves.
+ * @param 
+ */
+void getValidMoves(GameModel& model, Moves& validMoves, std::vector<DirectionsList> *movesDirectionsptr);
+
+
+/**
  * @brief Plays a move.
  *
  * @param model The game model.
  * @param square The move.
+ * @param dirs The directions in which the tiles must be turned
  * @return Move accepted.
  */
-bool playMove(GameModel &model, Square move);
+bool playMove(GameModel &model, Square move, DirectionsList dirs);
 
 #endif

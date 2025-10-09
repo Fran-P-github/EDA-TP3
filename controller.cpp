@@ -46,14 +46,17 @@ bool updateView(GameModel &model)
             if (isSquareValid(square))
             {
                 Moves validMoves;
-                getValidMoves(model, validMoves);
+                std::vector<DirectionsList> dirsPerMove;
+                getValidMoves(model, validMoves, &dirsPerMove);
 
                 // Play move if valid
-                for (auto move : validMoves)
+                auto it1 = validMoves.begin();
+                auto it2 = dirsPerMove.begin();
+                for (; it1 != validMoves.end(); it1++, it2++)
                 {
-                    if ((square.x == move.x) &&
-                        (square.y == move.y))
-                        playMove(model, square);
+                    if ((square.x == it1->x) &&
+                        (square.y == it1->y))
+                        playMove(model, square, *it2);
                 }
             }
         }
