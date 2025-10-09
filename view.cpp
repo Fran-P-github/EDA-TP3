@@ -197,7 +197,7 @@ void drawView(GameModel &model)
                 6,
                 DARKGREEN);
 
-            Piece piece = getBoardPiece(model, square);
+            Piece piece = model.board[square];//getBoardPiece(model, square);
 
             if (piece != PIECE_EMPTY)
                 DrawCircle((int)position.x + PIECE_CENTER,

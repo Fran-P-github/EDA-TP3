@@ -16,10 +16,10 @@ void initModel(GameModel &model)
     model.playerTime[0] = 0;
     model.playerTime[1] = 0;
 
-    memset(model.board, PIECE_EMPTY, sizeof(model.board));
+    //memset(model.board, PIECE_EMPTY, sizeof(model.board));
 }
 
-void startModel(GameModel &model)
+void startModel(GameModel& model)
 {
     model.gameOver = false;
 
@@ -29,11 +29,11 @@ void startModel(GameModel &model)
     model.playerTime[1] = 0;
     model.turnTimer = GetTime();
 
-    memset(model.board, PIECE_EMPTY, sizeof(model.board));
-    model.board[BOARD_SIZE / 2 - 1][BOARD_SIZE / 2 - 1] = PIECE_WHITE;
-    model.board[BOARD_SIZE / 2 - 1][BOARD_SIZE / 2] = PIECE_BLACK;
-    model.board[BOARD_SIZE / 2][BOARD_SIZE / 2] = PIECE_WHITE;
-    model.board[BOARD_SIZE / 2][BOARD_SIZE / 2 - 1] = PIECE_BLACK;
+    //memset(model.board, PIECE_EMPTY, sizeof(model.board));
+    model.board[{BOARD_SIZE / 2 - 1, BOARD_SIZE / 2 - 1}] = PIECE_WHITE;
+    model.board[{BOARD_SIZE / 2 - 1, BOARD_SIZE / 2}] = PIECE_BLACK;
+    model.board[{BOARD_SIZE / 2, BOARD_SIZE / 2}] = PIECE_WHITE;
+    model.board[{BOARD_SIZE / 2, BOARD_SIZE / 2 - 1}] = PIECE_BLACK;
 }
 
 Player getCurrentPlayer(GameModel &model)
@@ -48,9 +48,9 @@ int getScore(GameModel &model, Player player)
     for (int y = 0; y < BOARD_SIZE; y++)
         for (int x = 0; x < BOARD_SIZE; x++)
         {
-            if (((model.board[y][x] == PIECE_WHITE) &&
-                 (player == PLAYER_WHITE)) ||
-                ((model.board[y][x] == PIECE_BLACK) &&
+            if (((model.board[{y, x}] == PIECE_WHITE) &&
+                (player == PLAYER_WHITE)) ||
+                ((model.board[{y, x}] == PIECE_BLACK) &&
                  (player == PLAYER_BLACK)))
                 score++;
         }
@@ -68,14 +68,14 @@ double getTimer(GameModel &model, Player player)
     return model.playerTime[player] + turnTime;
 }
 
-Piece getBoardPiece(GameModel &model, Square square)
-{
-    return model.board[square.y][square.x];
-}
+//Piece getBoardPiece(GameModel &model, Square square)
+//{
+//    return model.board[square];
+//}
 
 void setBoardPiece(GameModel &model, Square square, Piece piece)
 {
-    model.board[square.y][square.x] = piece;
+    model.board[square] = piece;
 }
 
 bool isSquareValid(Square square)
@@ -86,18 +86,24 @@ bool isSquareValid(Square square)
            (square.y < BOARD_SIZE);
 }
 
+/*
+    Debe ser valido si se encuentra en el tablero Y si :
+    
+    casilla vacia seleccionada es adyacente a ficha contraria
+    Y
+    casilla vacia alineada vertical, horizontal o diagonalmente con casilla propia
+*/
 void getValidMoves(GameModel &model, Moves &validMoves)
 {
-    // To-do: your code goes here...
-
     for (int y = 0; y < BOARD_SIZE; y++)
         for (int x = 0; x < BOARD_SIZE; x++)
         {
             Square move = {x, y};
-
+            
             // +++ TEST
             // Lists all empty squares...
-            if (getBoardPiece(model, move) == PIECE_EMPTY)
+            auto it = model.board.find(move);
+            if (it != model.board.end() && it->second == PIECE_EMPTY)
                 validMoves.push_back(move);
             // --- TEST
         }
