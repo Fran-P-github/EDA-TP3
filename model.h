@@ -10,7 +10,6 @@
 
 #include <cstdint>
 #include <vector>
-#include <unordered_map>
 
 #define BOARD_SIZE 8
 
@@ -32,17 +31,8 @@ struct Square
     int x;
     int y;
 
-    bool operator==(const Square& other) const {
-        return x == other.x && y == other.y;
-    }
 };
 
-struct SquareHash {
-    std::size_t operator()(const Square& s) const {
-        // Generamos un hash unico para cada clave del unordered map
-        return std::hash<int>()(s.x) ^ (std::hash<int>()(s.y) << 1);
-    }
-};
 
 #define GAME_INVALID_SQUARE \
     {                       \
@@ -58,9 +48,8 @@ struct GameModel
     double playerTime[2];
     double turnTimer;
 
-    //Piece board[BOARD_SIZE][BOARD_SIZE];
-    std::unordered_map<Square, Piece, SquareHash> board;
-
+    Piece board[BOARD_SIZE][BOARD_SIZE];
+    
     Player humanPlayer;
 };
 
@@ -113,7 +102,7 @@ double getTimer(GameModel &model, Player player);
  * @param square The square.
  * @return The piece at the square.
  */
-//Piece getBoardPiece(GameModel &model, Square square);
+Piece getBoardPiece(GameModel &model, Square square);
 
 /**
  * @brief Sets a model's piece.
