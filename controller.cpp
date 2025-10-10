@@ -17,6 +17,8 @@
 
 #define BOT_DELAY_SECONDS 1
 
+bool printed = false;
+
 bool updateView(GameModel &model)
 {
     if (WindowShouldClose())
@@ -52,7 +54,7 @@ bool updateView(GameModel &model)
                 Moves validMoves;
                 std::vector<DirectionsList> dirsPerMove;
                 getValidMoves(model, validMoves, &dirsPerMove);
-
+                
                 // Play move if valid
                 auto it1 = validMoves.begin();
                 auto it2 = dirsPerMove.begin();
@@ -71,9 +73,11 @@ bool updateView(GameModel &model)
     else
     {
         // AI player
+        // Play move if its valid
+
         MoveDirsPair pair = getBestMove(model);
-        std::this_thread::sleep_for(std::chrono::seconds(BOT_DELAY_SECONDS));
         std::cout << "AI moves:    {" << pair.move.x << ", " << pair.move.y << "}" << std::endl;
+        std::this_thread::sleep_for(std::chrono::seconds(BOT_DELAY_SECONDS));
         playMove(model, pair.move, pair.dirs);
     }
 

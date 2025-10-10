@@ -5,6 +5,7 @@
  * @copyright Copyright (c) 2023-2024
  */
 
+#include <iostream>
 #include <string>
 
 #include "raylib.h"
@@ -165,7 +166,7 @@ static bool isMousePointerOverButton(Vector2 position)
             (mousePosition.y >= (position.y - INFO_BUTTON_HEIGHT / 2)) &&
             (mousePosition.y < (position.y + INFO_BUTTON_HEIGHT / 2)));
 }
-
+int lastPlayer = 0;
 void drawView(GameModel &model)
 {
     BeginDrawing();
@@ -178,7 +179,6 @@ void drawView(GameModel &model)
         OUTERBORDER_SIZE,
         OUTERBORDER_SIZE,
         BLACK);
-
     for (int y = 0; y < BOARD_SIZE; y++)
         for (int x = 0; x < BOARD_SIZE; x++)
         {
@@ -200,6 +200,11 @@ void drawView(GameModel &model)
             Piece piece = getBoardPiece(model, square);
             Moves moves;
             getValidMoves(model, moves);
+            if (model.currentPlayer == lastPlayer) {
+                cout << "Current player: " << (model.currentPlayer == model.humanPlayer ? "human" : "ai") << endl;
+                cout << "Valid moves num: " << moves.size() << endl;
+                lastPlayer == PLAYER_BLACK ? lastPlayer = PLAYER_WHITE : lastPlayer = PLAYER_BLACK;
+            }
             for (auto move : moves) {
 
                 DrawCircle((int)(BOARD_X + (float)move.x * SQUARE_SIZE) + PIECE_CENTER,

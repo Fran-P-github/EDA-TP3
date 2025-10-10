@@ -13,6 +13,8 @@
 
 #define BOARD_SIZE 8
 
+using namespace std;
+
 enum Player
 {
     PLAYER_BLACK,
@@ -39,21 +41,7 @@ struct Square
         -1, -1              \
     }
 
-struct GameModel
-{
-    bool gameOver;
-
-    Player currentPlayer;
-
-    double playerTime[2];
-    double turnTimer;
-
-    Piece board[BOARD_SIZE][BOARD_SIZE];
-    
-    Player humanPlayer;
-};
-
-typedef std::vector<Square> Moves;
+typedef vector<Square> Moves;
 
 struct Direction
 {
@@ -67,6 +55,22 @@ struct MoveDirsPair
 {
     Square move;
     DirectionsList dirs;
+};
+
+struct GameModel
+{
+    bool gameOver;
+
+    Player currentPlayer;
+
+    double playerTime[2];
+    double turnTimer;
+
+    Piece board[BOARD_SIZE][BOARD_SIZE];
+
+    MoveDirsPair lastMove;
+
+    Player humanPlayer;
 };
 
     /**

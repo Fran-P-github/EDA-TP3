@@ -11,6 +11,13 @@
 
 #include <iostream>
 
+#define EMPTY_BOARD     \
+    for (int i = 0; i < BOARD_SIZE; i++) { \
+        for (int j = 0; j < BOARD_SIZE; j++) {\
+            model.board[i][j] = PIECE_EMPTY;\
+        }\
+    }
+
 void initModel(GameModel& model)
 {
     model.gameOver = true;
@@ -18,7 +25,7 @@ void initModel(GameModel& model)
     model.playerTime[0] = 0;
     model.playerTime[1] = 0;
 
-    memset(model.board, PIECE_EMPTY, sizeof(model.board));
+    EMPTY_BOARD;
 }
 
 void startModel(GameModel& model)
@@ -31,7 +38,7 @@ void startModel(GameModel& model)
     model.playerTime[1] = 0;
     model.turnTimer = GetTime();
 
-    memset(model.board, PIECE_EMPTY, sizeof(model.board));
+    EMPTY_BOARD;
     model.board[BOARD_SIZE / 2 - 1][BOARD_SIZE / 2 - 1] = PIECE_WHITE;
     model.board[BOARD_SIZE / 2 - 1][BOARD_SIZE / 2] = PIECE_BLACK;
     model.board[BOARD_SIZE / 2][BOARD_SIZE / 2] = PIECE_WHITE;
