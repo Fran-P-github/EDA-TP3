@@ -6,6 +6,7 @@
  */
 
 #include <algorithm>
+#include <iostream>
 
 #include "raylib.h"
 #include <thread>
@@ -13,6 +14,8 @@
 #include "ai.h"
 #include "view.h"
 #include "controller.h"
+
+#define BOT_DELAY_SECONDS 1
 
 bool updateView(GameModel &model)
 {
@@ -56,8 +59,11 @@ bool updateView(GameModel &model)
                 for (; it1 != validMoves.end(); it1++, it2++)
                 {
                     if ((square.x == it1->x) &&
-                        (square.y == it1->y))
+                        (square.y == it1->y)) 
+                    {
+                        std::cout << "Human plays: {" << square.x << ", " << square.y << "}" << std::endl;
                         playMove(model, square, *it2);
+                    }
                 }
             }
         }
@@ -66,7 +72,8 @@ bool updateView(GameModel &model)
     {
         // AI player
         MoveDirsPair pair = getBestMove(model);
-        std::this_thread::sleep_for(std::chrono::seconds(1));
+        std::this_thread::sleep_for(std::chrono::seconds(BOT_DELAY_SECONDS));
+        std::cout << "AI moves:    {" << pair.move.x << ", " << pair.move.y << "}" << std::endl;
         playMove(model, pair.move, pair.dirs);
     }
 
