@@ -11,13 +11,11 @@
 #include "model.h"
 #include "controller.h"
 
-#define LEVEL_LIMIT 4
-#define NODE_LIMIT 10
-
 class Node {
 	private:
 		GameModel model;
 		int value = 0;
+		int number = 0;
 		std::vector<Node*> children;
 
 	public:
@@ -31,7 +29,9 @@ class Node {
 		}
 		GameModel getModel() { return model; }
 		int getValue() { return value; }
-		int setValue(int v) { value = v; }
+		void setValue(int v) { value = v; }
+		int getNumber() { return number; }
+		void setNumber(int n) { number = n; }
 		std::vector<Node*> getChildren() { return children; }
 		void addChild(Node* n) { children.push_back(n); }
 };
