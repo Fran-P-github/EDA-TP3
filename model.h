@@ -11,6 +11,7 @@
 #include <cstdint>
 #include <vector>
 
+#define DEBUG 0
 #define BOARD_SIZE 8
 
 using namespace std;

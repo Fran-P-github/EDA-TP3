@@ -28,12 +28,11 @@ class Node {
 		}
 		~Node() {
 			for (auto child : children) {
-				//delete child;
-				cout << "Borrando child..." << endl;
+				delete child;
 			}
 			children.clear();
 		}
-		GameModel getModel() { return model; }
+		GameModel& getModel() { return model; }
 		int getValue() { return value; }
 		void setValue(int v) { value = v; }
 		unsigned getNumber() { return number; }

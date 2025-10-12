@@ -15,8 +15,6 @@
 #include "view.h"
 #include "controller.h"
 
-#define BOT_DELAY_SECONDS 1
-
 bool printed = false;
 
 bool updateView(GameModel &model)
@@ -63,7 +61,9 @@ bool updateView(GameModel &model)
                     if ((square.x == it1->x) &&
                         (square.y == it1->y)) 
                     {
+                        #if DEBUG==1
                         std::cout << "Human plays: {" << square.x << ", " << square.y << "}" << std::endl;
+                        #endif
                         playMove(model, square, *it2);
                     }
                 }
@@ -73,11 +73,11 @@ bool updateView(GameModel &model)
     else
     {
         // AI player
-        // Play move if its valid
-
         MoveDirsPair pair = getBestMove(model);
+        #if DEBUG==1
         std::cout << "AI moves:    {" << pair.move.x << ", " << pair.move.y << "}" << std::endl;
-        std::this_thread::sleep_for(std::chrono::seconds(BOT_DELAY_SECONDS));
+        #endif
+        //std::this_thread::sleep_for(std::chrono::seconds(BOT_DELAY_SECONDS));
         playMove(model, pair.move, pair.dirs);
     }
 

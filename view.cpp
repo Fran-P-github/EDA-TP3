@@ -201,8 +201,10 @@ void drawView(GameModel &model)
             Moves moves;
             getValidMoves(model, moves);
             if (model.currentPlayer == lastPlayer) {
+                #if DEBUG==1
                 cout << "Current player: " << (model.currentPlayer == model.humanPlayer ? "human" : "ai") << endl;
                 cout << "Valid moves num: " << moves.size() << endl;
+                #endif
                 lastPlayer == PLAYER_BLACK ? lastPlayer = PLAYER_WHITE : lastPlayer = PLAYER_BLACK;
             }
             for (auto move : moves) {
