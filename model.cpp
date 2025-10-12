@@ -11,11 +11,11 @@
 
 #include <iostream>
 
-#define EMPTY_BOARD     \
-    for (int i = 0; i < BOARD_SIZE; i++) { \
-        for (int j = 0; j < BOARD_SIZE; j++) {\
-            model.board[i][j] = PIECE_EMPTY;\
-        }\
+#define EMPTY_BOARD                             \
+    for (int i = 0; i < BOARD_SIZE; i++) {      \
+        for (int j = 0; j < BOARD_SIZE; j++) {  \
+            model.board[i][j] = PIECE_EMPTY;    \
+        }                                       \
     }
 
 void initModel(GameModel& model)

@@ -15,7 +15,8 @@ class Node {
 	private:
 		GameModel model;
 		int value = 0;
-		int number = 0;
+		unsigned number = 0;
+		unsigned depth = 0;
 		std::vector<Node*> children;
 
 	public:
@@ -23,15 +24,22 @@ class Node {
 		Node(GameModel& m) {
 			model = m;
 			value = 0;
-			for (auto& child : children) {
-				child = nullptr;
+			children.clear();
+		}
+		~Node() {
+			for (auto child : children) {
+				//delete child;
+				cout << "Borrando child..." << endl;
 			}
+			children.clear();
 		}
 		GameModel getModel() { return model; }
 		int getValue() { return value; }
 		void setValue(int v) { value = v; }
-		int getNumber() { return number; }
-		void setNumber(int n) { number = n; }
+		unsigned getNumber() { return number; }
+		void setNumber(unsigned n) { number = n; }
+		unsigned getDepth() { return depth; }
+		void setDepth(unsigned d) { depth = d; }
 		std::vector<Node*> getChildren() { return children; }
 		void addChild(Node* n) { children.push_back(n); }
 };
