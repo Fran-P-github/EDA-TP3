@@ -1,24 +1,23 @@
 # EDAversi
 
 ## Integrantes del grupo y contribución al trabajo de cada integrante
-	* Juan Ignacio Fogolin Lagares:  
-		- Implementacion de funciones fundamentales para el uso basico del juego (getValidMoves(), playMove(), etc)
-		- Implementacion del tiempo limite por jugada de la IA.
-		- Implementacion de la actualizacion de la UI durante el turno de la IA.
-		- Implementacion de la muestra de jugadas posibles.
-	* Rocco Diaz Parisi: 
-		- Mejora del recorrido de arbol.
-		- Documentacion del ReadMe.
-		- Documentacion del codigo.
-	* Santiago Resnik: 
-		- Optimización en criterios de jugadas.
-		- Documentacion del ReadMe.
-		- Documentacion del codigo.
-	* Francisco Paredes Alonso: 
-		- Implementacion de la generacion del arbol.
-		- Implementacion del algoritmo minimax.
-		- Implementacion del algoritmo alpha-beta.
-
+* Juan Ignacio Fogolin Lagares:  
+	- Implementacion de funciones fundamentales para el uso basico del juego (getValidMoves(), playMove(), etc)
+	- Implementacion del tiempo limite por jugada de la IA.
+	- Implementacion de la actualizacion de la UI durante el turno de la IA.
+	- Implementacion de la muestra de jugadas posibles.
+* Rocco Diaz Parisi: 
+	- Mejora del recorrido de arbol.
+	- Documentacion del ReadMe.
+	- Documentacion del codigo.
+* Santiago Resnik: 
+	- Optimización en criterios de jugadas.
+	- Documentacion del ReadMe.
+	- Documentacion del codigo.
+* Francisco Paredes Alonso: 
+	- Implementacion de la generacion del arbol.
+	- Implementacion del algoritmo minimax.
+	- Implementacion del algoritmo alpha-beta.
 
 ## Parte 1: Generación de movimientos válidos y algoritmo de jugada
 
