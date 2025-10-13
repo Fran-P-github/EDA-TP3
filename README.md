@@ -18,9 +18,11 @@ De todas las posibilidades, elije la que mayores piezas gana o menores pierde.
 
 ## Parte 2: Implementación del motor de IA
 
-Para hacer la implementación del minimax, primero teníamos que general el abrol del juego, con las posibes jugadas. 
-En un principio pensamos generarlo mediante un recorrido DFS preo-rden, pero tuvimos un inconveniente con la generación de ramas (unicamente generaba nodos hacia la izquierda y se gastabana todos los nodos maximos en una sola jugada)
-Luego, lo modificamos para que sea de recorrido BFS, haciendo que equitativamente entre a todas las posibles jugasas y sus ramificaciones. Para hacer esto posible, utilizamos una queue.
+Para hacer la implementación del minimax, primero teníamos que generar el arbol del juego, con las posibles jugadas. 
+En un principio pensamos generarlo mediante un recorrido DFS pre-orden, pero tuvimos un inconveniente con la generación 
+de ramas (unicamente generaba nodos hacia la izquierda y se gastaban todos los nodos maximos en una sola jugada)
+Luego, lo modificamos para que sea de recorrido BFS, haciendo que equitativamente entre a todas las posibles jugadas y sus ramificaciones. 
+Para hacer esto posible, utilizamos una queue.
 
 ## Parte 3: Poda del árbol
 
@@ -31,3 +33,8 @@ Igualmente, para oprtimizar el consumo de memoria limitamos la cantidad de jugad
 La complejidad computacional del minimax es O(j^p), con j cantidad de jugadas promedio y p la profundidad maxima.
 
 
+## Bonus Points
+
+Para bonus, lo que hicimos fue implementar la optimización aplha-beta, que hace que no recorra ramas inescesarias del arbol 
+(las que no modifican el resultado de la partida).
+Con esta implementación, bajamos drasticamente la complejidad computacional a O(j^(p/2)) en el mejor caso. 
