@@ -12,6 +12,17 @@
 #include "controller.h"
 #include "view.h"
 
+ /**
+  * @class Node
+  * @brief Represents a node in the Minimax game tree.
+  *
+  * @details
+  * Each node corresponds to a specific game state. It stores the board configuration,
+  * an evaluation value, a unique node number, and pointers to its child nodes.
+  *
+  * The class also provides methods for managing children and accessing
+  * the underlying game model.
+  */
 class Node {
 	private:
 		GameModel model;

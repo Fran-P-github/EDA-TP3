@@ -1,7 +1,7 @@
 /**
- * @brief Implements the Reversi game model
+ * @file model.cpp
+ * @brief Implements the Reversi game model.
  * @author Marc S. Ressl
- *
  * @copyright Copyright (c) 2023-2024
  */
 
@@ -18,6 +18,14 @@
         }                                       \
     }
 
+ /**
+  * @brief Initializes the game model.
+  *
+  * @param[out] model The GameModel instance to initialize.
+  *
+  * @details Sets the game to a non-playing initial state and clears timers and board.
+  *          After this call, the model represents an empty, not-running game.
+  */
 void initModel(GameModel& model)
 {
     model.gameOver = true;
@@ -28,6 +36,14 @@ void initModel(GameModel& model)
     EMPTY_BOARD;
 }
 
+/**
+ * @brief Starts a new game and initializes the board.
+ *
+ * @param[out] model The GameModel instance to start.
+ *
+ * @details Sets up the initial Reversi starting position, resets timers,
+ *          sets the current player to black and marks the game as running.
+ */
 void startModel(GameModel& model)
 {
     model.gameOver = false;
@@ -45,11 +61,24 @@ void startModel(GameModel& model)
     model.board[BOARD_SIZE / 2][BOARD_SIZE / 2 - 1] = PIECE_BLACK;
 }
 
+/**
+ * @brief Returns the current player.
+ *
+ * @param[in] model The GameModel instance.
+ * @return The player whose turn it is (PLAYER_BLACK or PLAYER_WHITE).
+ */
 Player getCurrentPlayer(GameModel& model)
 {
     return model.currentPlayer;
 }
 
+/**
+ * @brief Returns the score for the given player.
+ *
+ * @param[in] model The GameModel instance.
+ * @param[in] player The player for whom to compute the score.
+ * @return The number of pieces on the board belonging to the given player.
+ */
 int getScore(GameModel& model, Player player)
 {
     int score = 0;
@@ -67,6 +96,13 @@ int getScore(GameModel& model, Player player)
     return score;
 }
 
+/**
+ * @brief Returns the elapsed timer for the given player (including current turn if active).
+ *
+ * @param[in] model The GameModel instance.
+ * @param[in] player The player whose timer to query.
+ * @return The total time (in seconds) that the player has used so far including the current turn.
+ */
 double getTimer(GameModel& model, Player player)
 {
     double turnTime = 0;
@@ -77,16 +113,38 @@ double getTimer(GameModel& model, Player player)
     return model.playerTime[player] + turnTime;
 }
 
+/**
+ * @brief Returns the piece located at a given square.
+ *
+ * @param[in] model The GameModel instance.
+ * @param[in] square The board coordinates to query.
+ * @return The Piece value at the requested square (PIECE_EMPTY, PIECE_BLACK, or PIECE_WHITE).
+ */
 Piece getBoardPiece(GameModel& model, Square square)
 {
     return model.board[square.y][square.x];
 }
 
+/**
+ * @brief Sets the piece at a given square.
+ *
+ * @param[in,out] model The GameModel instance to modify.
+ * @param[in] square The board coordinates to set.
+ * @param[in] piece The Piece value to place at the square.
+ *
+ * @return void
+ */
 void setBoardPiece(GameModel& model, Square square, Piece piece)
 {
     model.board[square.y][square.x] = piece;
 }
 
+/**
+ * @brief Checks if a square position is valid (inside the board bounds).
+ *
+ * @param[in] square The square coordinates to validate.
+ * @return true if the square is within board bounds, false otherwise.
+ */
 bool isSquareValid(Square square)
 {
     return (square.x >= 0) &&
@@ -95,17 +153,31 @@ bool isSquareValid(Square square)
         (square.y < BOARD_SIZE);
 }
 
-/*
-    Debe ser valido si se encuentra en el tablero Y si :
-
-    casilla vacia seleccionada es adyacente a ficha contraria
-    Y
-    casilla vacia alineada vertical, horizontal o diagonalmente con casilla propia
-*/
+/**
+ * @brief Returns all valid moves for the current player.
+ *
+ * @param[in] model The GameModel instance.
+ * @param[out] validMoves A vector that will be filled with valid move squares.
+ *
+ * @details Delegates to the overloaded version that can also return direction lists.
+ */
 void getValidMoves(GameModel& model, Moves& validMoves) {
     getValidMoves(model, validMoves, NULL);
 }
 
+/**
+ * @brief Returns all valid moves and their direction vectors for the current player.
+ *
+ * @param[in] model The GameModel instance.
+ * @param[out] validMoves A vector that will be filled with valid move squares.
+ * @param[out] movesDirectionsptr Optional pointer to a vector that will be filled with direction lists corresponding to each valid move.
+ *
+ * @return void
+ *
+ * @details For each empty square, checks all eight directions for a contiguous line of
+ *          opponent pieces terminated by an own piece. If such a line is found, the move is valid.
+ *          If movesDirectionsptr is provided, the directions that make the move valid are recorded.
+ */
 void getValidMoves(GameModel& model, Moves& validMoves, std::vector<DirectionsList>* movesDirectionsptr)
 {
     Player current = getCurrentPlayer(model);
@@ -119,19 +191,19 @@ void getValidMoves(GameModel& model, Moves& validMoves, std::vector<DirectionsLi
                 bool validFound = false;
                 int dx, dy;
                 DirectionsList directions;
-                // Recorremos todos los casilleros de alrededor.
+                // Iterate all surrounding squares.
                 for (dx = -1; dx <= 1; dx++) {
                     for (dy = -1; dy <= 1; dy++) {
-                        // Se revisa que contenga una ficha contraria adyacente.
+                        // Check there is an adjacent opponent piece.
                         if (!(dx == 0 && dy == 0)
                             && isSquareValid(Square{ x + dx, y + dy })
-                            && getBoardPiece(model, Square{ x + dx, y + dy }) == oppositePiece) 
+                            && getBoardPiece(model, Square{ x + dx, y + dy }) == oppositePiece)
                         {
                             bool isContinous = true, ownFound = false;
-                            // Se recorren las direcciones para ver la continuidad de la posicion con respecto a otras fichas sucesivas.
+                            // Walk along the direction to find a terminating own piece.
                             for (int x_shifted = x + 2 * dx, y_shifted = y + 2 * dy;
                                 !ownFound && isContinous && isSquareValid(Square({ x_shifted,y_shifted }));
-                                x_shifted += dx, y_shifted += dy) 
+                                x_shifted += dx, y_shifted += dy)
                             {
                                 Piece piece = getBoardPiece(model, Square{ x_shifted,y_shifted });
                                 if (piece == PIECE_EMPTY) {
@@ -160,7 +232,18 @@ void getValidMoves(GameModel& model, Moves& validMoves, std::vector<DirectionsLi
     }
 }
 
-
+/**
+ * @brief Plays a move and updates the game state.
+ *
+ * @param[in,out] model The GameModel instance to modify.
+ * @param[in] move The square where the piece will be placed.
+ * @param[in] dirs The list of direction vectors that indicate which pieces to flip.
+ * @return true if the move was applied (always returns true in current implementation).
+ *
+ * @details Places the current player's piece on the board, flips opponent pieces along
+ *          the provided directions, updates timers, swaps the current player and checks
+ *          for game-over condition (no valid moves for both players).
+ */
 bool playMove(GameModel& model, Square move, DirectionsList dirs)
 {
     // Set game piece
