@@ -10,13 +10,13 @@
 
 #include "model.h"
 #include "controller.h"
+#include "view.h"
 
 class Node {
 	private:
 		GameModel model;
 		int value = 0;
 		unsigned number = 0;
-		unsigned depth = 0;
 		std::vector<Node*> children;
 
 	public:
@@ -37,8 +37,6 @@ class Node {
 		void setValue(int v) { value = v; }
 		unsigned getNumber() { return number; }
 		void setNumber(unsigned n) { number = n; }
-		unsigned getDepth() { return depth; }
-		void setDepth(unsigned d) { depth = d; }
 		std::vector<Node*> getChildren() { return children; }
 		void addChild(Node* n) { children.push_back(n); }
 };

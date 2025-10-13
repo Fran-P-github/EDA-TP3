@@ -14,12 +14,13 @@
 #include "ai.h"
 
 #define INFINITY 1e9
-#define NODE_LIMIT 10000
+#define NODE_LIMIT 100000
 #define CHILD_LIMIT 5
 #define MAX_DEPTH 10  
 
 static void evaluateNode(Node* node);
 static void GenerateTree(Node* node, queue<Node*> &q);
+static Node* Minimax(Node* root, bool isMaxing, int alpha, int beta);
 
 // Funcion muy simple para evaluar un nodo hoja, cambiar en un futuro para mejorar el algoritmo.
 static void evaluateNode(Node* node) {
@@ -28,10 +29,11 @@ static void evaluateNode(Node* node) {
     Piece playerPiece;
     model.humanPlayer == PLAYER_BLACK ? playerPiece = PIECE_BLACK : playerPiece = PIECE_WHITE;
     unsigned player = 0, ai = 0;
+    int pieceValue = 1;
     for (int i = 0; i < BOARD_SIZE; i++) {
         for (int j = 0; j < BOARD_SIZE; j++) {
             if (model.board[i][j] == PIECE_EMPTY) continue;
-			model.board[i][j] == playerPiece ? player++ : ai++;
+			model.board[i][j] == playerPiece ? player+=pieceValue : ai+=pieceValue;
         }
     }
     result = ai - player;
@@ -47,7 +49,6 @@ static void GenerateTree(Node* root, queue<Node*> &q) {
     while (numberOfNodes < NODE_LIMIT && !q.empty()) {
         Node* node = q.front();
         q.pop();
-
         Moves validMoves;
         std::vector<DirectionsList> dirsPerMove;
         GameModel model = node->getModel();
@@ -75,13 +76,10 @@ static string indent(unsigned level) {
     return string(level * 2, ' ');
 }
 
-Node* Minimax(Node* root, bool isMaxing, unsigned* numberOfNodes, unsigned depth) {
-    unsigned level = MAX_DEPTH - depth;
-    root->setDepth(level);
+static Node* Minimax(Node* root, bool isMaxing, int alpha = -INFINITY, int beta = INFINITY) {
     #if DEBUG==1
-    std::cout << indent(level)
-        << (isMaxing ? "Maxing" : "Minimizing")
-        << " (level=" << level << ", depthRemaining=" << depth << ") | Node: "
+    std::cout << (isMaxing ? "Maxing" : "Minimizing")
+        << " (level=" << level << ") | Node: "
         << root->getNumber()
         << " | Children: " << root->getChildren().size()
         << std::endl;
@@ -98,11 +96,10 @@ Node* Minimax(Node* root, bool isMaxing, unsigned* numberOfNodes, unsigned depth
     unsigned i = 0;
 
     for (auto &child : childNodes) {
-        Node* evaluated = Minimax(child, !isMaxing, numberOfNodes, depth - 1);
+        Node* evaluated = Minimax(child, !isMaxing, alpha, beta);
         int newValue = evaluated->getValue();
         #if DEBUG==1
-        std::cout << indent(level + 1)
-            << "Child " << i << " -> value: " << newValue
+        std::cout << "Child " << i << " -> value: " << newValue
             << " | Node: " << child->getNumber()
             << " | Best so far: " << bestValue
             << std::endl;
@@ -111,6 +108,9 @@ Node* Minimax(Node* root, bool isMaxing, unsigned* numberOfNodes, unsigned depth
             bestValue = newValue;
             bestNode = child;
         }
+        isMaxing ? alpha = max(alpha, newValue) : beta = min(beta, newValue);
+        if (beta <= alpha) break;
+
         ++i;
     }
 
@@ -133,7 +133,7 @@ MoveDirsPair getBestMove(GameModel &model)
     Node* root = new Node(model);
     queue<Node*> q;
     GenerateTree(root, q);
-    bestNode = Minimax(root, true, &numberOfNodes, MAX_DEPTH);
+    bestNode = Minimax(root, true);
     MoveDirsPair pair = bestNode->getModel().lastMove;
     delete root;
     return pair;
